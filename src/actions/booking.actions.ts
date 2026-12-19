@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { sendBookingNotification } from "@/lib/booking-email";
 import { getCountryName } from "@/lib/countries";
 import { prisma } from "@/lib/prisma";
 
@@ -142,6 +143,27 @@ export async function createBookingAction(
       },
     });
   });
+
+  try {
+    await sendBookingNotification({
+      reference,
+      tourTitle: tour.title,
+      customerName: input.fullName,
+      customerEmail: input.email,
+      phone: input.phone,
+      country,
+      departureDate: input.departureDate,
+      tourType: input.tourType,
+      adults: input.adults,
+      children: input.children,
+      infants: input.infants,
+      currency: tour.currency,
+      totalAmount: subtotal,
+      specialRequests: input.specialRequests,
+    });
+  } catch (error) {
+    console.error(`Booking ${reference} was saved, but its notification email failed.`, error);
+  }
 
   revalidatePath("/admin/bookings");
   redirect(`/booking/confirmation/${reference}`);
