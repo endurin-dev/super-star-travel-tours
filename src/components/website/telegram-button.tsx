@@ -3,7 +3,7 @@ import { contactDetails } from "@/lib/contact";
 import styles from "./whatsapp-button.module.css";
 
 export function TelegramButton() {
-  const phone = contactDetails.francePhone.href.replace(/\D/g, "");
+  const phone = contactDetails.sriLankaPhones[0]?.href.replace(/\D/g, "") ?? "94726803498";
 
   return (
     <a

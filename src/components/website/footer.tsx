@@ -80,10 +80,6 @@ export function Footer() {
                   <span><small>{phone.label}</small>{phone.number}</span>
                 </a>
               ))}
-              <a className={styles.phone} href={`tel:${contactDetails.francePhone.href}`}>
-                <Phone size={16} />
-                <span><small>{contactDetails.francePhone.label}</small>{contactDetails.francePhone.number}</span>
-              </a>
             </div>
             <a className={styles.email} href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
             <a className={styles.email} href={contactDetails.websiteUrl} target="_blank" rel="noreferrer">

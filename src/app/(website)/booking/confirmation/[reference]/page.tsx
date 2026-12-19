@@ -178,7 +178,6 @@ export default async function ConfirmationPage({
             {contactDetails.sriLankaPhones.map((phone) => (
               <a href={`tel:${phone.href}`} key={phone.href}>{phone.number}</a>
             ))}
-            <a href={`tel:${contactDetails.francePhone.href}`}>{contactDetails.francePhone.number} (France)</a>
           </span>
         </div>
       </section>

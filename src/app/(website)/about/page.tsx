@@ -285,15 +285,6 @@ export default async function AboutPage() {
               </div>
               <div>
                 <dt>
-                  <MapPin size={18} aria-hidden="true" />
-                </dt>
-                <dd>
-                  <strong>France</strong>
-                  <span>{contactDetails.francePhone.number}</span>
-                </dd>
-              </div>
-              <div>
-                <dt>
                   <Compass size={18} aria-hidden="true" />
                 </dt>
                 <dd>
