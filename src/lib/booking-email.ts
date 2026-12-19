@@ -27,10 +27,13 @@ function escapeHtml(value: string) {
 }
 
 export async function sendBookingNotification(details: BookingEmailDetails) {
-  const recipient = process.env.ADMIN_EMAIL?.trim();
+  const recipients = (process.env.BOOKING_NOTIFICATION_EMAILS || process.env.ADMIN_EMAIL || "")
+    .split(",")
+    .map((recipient) => recipient.trim())
+    .filter(Boolean);
   const emailServer = process.env.EMAIL_SERVER?.trim();
-  if (!recipient) {
-    console.error("Booking notification email not sent: ADMIN_EMAIL is not configured.");
+  if (recipients.length === 0) {
+    console.error("Booking notification email not sent: no booking notification recipient is configured.");
     return;
   }
   if (!emailServer) {
@@ -58,8 +61,8 @@ export async function sendBookingNotification(details: BookingEmailDetails) {
   ].join("\n");
 
   await transporter.sendMail({
-    from: process.env.EMAIL_FROM?.trim() || recipient,
-    to: recipient,
+    from: process.env.EMAIL_FROM?.trim() || recipients[0],
+    to: recipients,
     subject: `New booking request ${details.reference} - ${details.tourTitle}`,
     text,
     html: `
