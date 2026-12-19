@@ -31,17 +31,31 @@ export async function sendBookingNotification(details: BookingEmailDetails) {
     .split(",")
     .map((recipient) => recipient.trim())
     .filter(Boolean);
-  const emailServer = process.env.EMAIL_SERVER?.trim();
   if (recipients.length === 0) {
     console.error("Booking notification email not sent: no booking notification recipient is configured.");
     return;
   }
-  if (!emailServer) {
-    console.error("Booking notification email not sent: EMAIL_SERVER is not configured.");
+
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS;
+  const emailServer = process.env.EMAIL_SERVER?.trim();
+  let transporter;
+
+  if (smtpHost && smtpUser && smtpPass) {
+    transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: Number(process.env.SMTP_PORT || "587"),
+      secure: process.env.SMTP_SECURE === "true",
+      auth: { user: smtpUser, pass: smtpPass },
+    });
+  } else if (emailServer) {
+    transporter = nodemailer.createTransport(emailServer);
+  } else {
+    console.error("Booking notification email not sent: SMTP configuration is not complete.");
     return;
   }
 
-  const transporter = nodemailer.createTransport(emailServer);
   const safeRequests = escapeHtml(details.specialRequests || "None");
   const text = [
     "New booking request",
@@ -61,7 +75,8 @@ export async function sendBookingNotification(details: BookingEmailDetails) {
   ].join("\n");
 
   await transporter.sendMail({
-    from: process.env.EMAIL_FROM?.trim() || recipients[0],
+    from: `"${process.env.EMAIL_FROM_NAME?.trim() || "Super Star Travels Website"}" <${process.env.EMAIL_FROM?.trim() || recipients[0]}>`,
+    replyTo: details.customerEmail,
     to: recipients,
     subject: `New booking request ${details.reference} - ${details.tourTitle}`,
     text,
