@@ -4,9 +4,16 @@ import Link from "next/link";
 import { Kaushan_Script, Playfair_Display } from "next/font/google";
 import { ArrowRight, ArrowUpRight, CalendarDays, Check, Compass, Facebook, Headphones, Instagram, MapPin, Plane, Search, ShieldCheck, Star } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import styles from "./home.module.css";
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Sri Lanka Tours & Private Holiday Packages",
+  description:
+    "Explore Sri Lanka with guided tours and custom holiday packages. Discover Sigiriya, Kandy, Ella, wildlife safaris, tea country, and golden beaches.",
+  path: "/",
+});
 
 const script = Kaushan_Script({
   subsets: ["latin"],

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import { TourStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata, siteUrl } from "@/lib/seo";
 import styles from "./tour-detail.module.css";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,6 @@ export const dynamic = "force-dynamic";
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-body" });
 const script = Caveat({ subsets: ["latin"], display: "swap", variable: "--font-script" });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 const FALLBACK_IMAGE = "/images/hero-sigiriya.jpg";
 
 function money(amount: unknown, currency: string) {
@@ -60,20 +60,28 @@ export async function generateMetadata({
   if (!tour) return { title: "Tour not found" };
 
   const image = tour.heroImageUrl ?? tour.coverImageUrl ?? tour.images[0]?.url ?? FALLBACK_IMAGE;
-  const description = (tour.shortDescription ?? tour.description ?? "").replace(/\s+/g, " ").slice(0, 155);
+  const description = (tour.seoDescription?.trim() || tour.shortDescription || tour.description || "")
+    .replace(/\s+/g, " ")
+    .slice(0, 160)
+    .trim();
+  const title =
+    tour.seoTitle?.trim() ||
+    `${tour.title} | ${tour.durationLabel ?? `${tour.durationDays}-Day`} Sri Lanka Tour`;
 
   return {
-    title: `${tour.title} | ${tour.durationLabel ?? `${tour.durationDays}-Day`} Sri Lanka Tour`,
-    description,
-    alternates: { canonical: `/tour-packages/${tour.slug}` },
+    ...createPageMetadata({
+      title,
+      description,
+      path: `/tour-packages/${tour.slug}`,
+    }),
     openGraph: {
       type: "website",
-      title: tour.title,
+      title,
       description,
       url: `/tour-packages/${tour.slug}`,
       images: [{ url: image }],
     },
-    twitter: { card: "summary_large_image", title: tour.title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -147,9 +155,9 @@ export default async function TourDetailPage({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Tour Packages", item: `${SITE_URL}/tour-packages` },
-          { "@type": "ListItem", position: 3, name: tour.title, item: `${SITE_URL}/tour-packages/${tour.slug}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Tour Packages", item: siteUrl("/tour-packages") },
+          { "@type": "ListItem", position: 3, name: tour.title, item: siteUrl(`/tour-packages/${tour.slug}`) },
         ],
       },
       {
@@ -157,7 +165,7 @@ export default async function TourDetailPage({
         name: tour.title,
         description: intro,
         image: imageUrl,
-        url: `${SITE_URL}/tour-packages/${tour.slug}`,
+        url: siteUrl(`/tour-packages/${tour.slug}`),
         touristType: "Leisure",
         itinerary: {
           "@type": "ItemList",
@@ -174,7 +182,7 @@ export default async function TourDetailPage({
                 price: Number(tour.basePrice),
                 priceCurrency: tour.currency,
                 availability: "https://schema.org/InStock",
-                url: `${SITE_URL}/booking/${tour.slug}`,
+                url: siteUrl(`/booking/${tour.slug}`),
               },
             }
           : {}),

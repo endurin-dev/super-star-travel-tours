@@ -4,15 +4,17 @@ import Image from "next/image";
 import { Plus_Jakarta_Sans, Kaushan_Script } from "next/font/google";
 import { ArrowRight, Compass } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import styles from "./activities.module.css";
 import ActivitiesGrid from "./ActivitiesGrid";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Sri Lanka Activities | Superstar Travels Tours",
+export const metadata: Metadata = createPageMetadata({
+  title: "Things to Do in Sri Lanka",
   description:
-    "Discover wildlife, water sports, scenic journeys, and other activities available on our Sri Lanka tours.",
-};
+    "Discover Sri Lanka activities, from wildlife safaris and water sports to scenic train rides through tea country, and add your favorites to a tour.",
+  path: "/activities",
+});
 
 const body = Plus_Jakarta_Sans({
   subsets: ["latin"],

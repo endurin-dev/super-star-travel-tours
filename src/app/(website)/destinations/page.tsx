@@ -3,9 +3,16 @@ import Link from "next/link";
 import { Plus_Jakarta_Sans, Kaushan_Script } from "next/font/google";
 import { ArrowRight, Compass, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import styles from "./destinations.module.css";
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Sri Lanka Destinations & Places to Visit",
+  description:
+    "Explore Sri Lanka destinations, from ancient kingdoms and misty hill country to the southern coast, and find tours that visit the places you love.",
+  path: "/destinations",
+});
 
 const body = Plus_Jakarta_Sans({
   subsets: ["latin"],

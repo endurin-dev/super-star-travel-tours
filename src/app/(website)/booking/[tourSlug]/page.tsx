@@ -3,8 +3,16 @@ import { BookingForm } from "@/components/website/booking-form";
 import styles from "@/components/website/booking-form.module.css";
 import { countries } from "@/lib/countries";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Book a Sri Lanka Tour",
+  description: "Send a booking request for a Sri Lanka tour package.",
+  path: "/booking",
+  canonicalPath: false,
+  index: false,
+});
 
 export default async function BookingPage({
   params,

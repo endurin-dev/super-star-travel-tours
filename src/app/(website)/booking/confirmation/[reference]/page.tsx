@@ -12,10 +12,18 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { contactDetails } from "@/lib/contact";
+import { createPageMetadata } from "@/lib/seo";
 import { PrintBookingButton } from "./print-booking-button";
 import styles from "./confirmation.module.css";
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Booking Confirmation",
+  description: "Your Superstar Travels Tours booking confirmation.",
+  path: "/booking/confirmation",
+  canonicalPath: false,
+  index: false,
+});
 
 function formatDate(date: Date | null) {
   if (!date) return "To be arranged";

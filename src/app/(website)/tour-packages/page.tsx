@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { TourStatus, type Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata, siteUrl } from "@/lib/seo";
 import styles from "./tour-packages.module.css";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +25,6 @@ type SearchParams = {
 };
 
 const PAGE_SIZE = 9;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-
 const DURATIONS = [
   { value: "short", label: "1 – 3 Days" },
   { value: "week", label: "4 – 7 Days" },
@@ -107,18 +106,14 @@ export async function generateMetadata({
   const f = await searchParams;
   const filtered = Boolean(f.q || f.destination || f.duration || f.price || f.sort);
   return {
-    title: "Sri Lanka Tour Packages | Book Your Perfect Tour",
-    description:
-      "Find and book the perfect Sri Lanka tour: cultural, beach, wildlife and hill country packages. Filter by destination, duration and price.",
-    alternates: { canonical: "/tour-packages" },
-    robots: filtered ? { index: false, follow: true } : { index: true, follow: true },
-    openGraph: {
-      type: "website",
+    ...createPageMetadata({
       title: "Sri Lanka Tour Packages",
-      description: "Find and book the perfect tour for your Sri Lankan adventure.",
-      url: "/tour-packages",
-    },
-    twitter: { card: "summary_large_image" },
+      description:
+        "Find and book Sri Lanka tours for culture, beaches, wildlife, and hill country. Compare package itineraries and choose a trip that suits you.",
+      path: "/tour-packages",
+      canonicalPath: "/tour-packages",
+      index: !filtered,
+    }),
   };
 }
 
@@ -230,8 +225,8 @@ export default async function TourPackagesPage({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Tour Packages", item: `${SITE_URL}/tour-packages` },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Tour Packages", item: siteUrl("/tour-packages") },
         ],
       },
       {
@@ -241,7 +236,7 @@ export default async function TourPackagesPage({
         itemListElement: tours.map((t, i) => ({
           "@type": "ListItem",
           position: (page - 1) * PAGE_SIZE + i + 1,
-          url: `${SITE_URL}/tour-packages/${t.slug}`, // adjust to your detail route
+          url: siteUrl(`/tour-packages/${t.slug}`),
           name: t.title,
         })),
       },

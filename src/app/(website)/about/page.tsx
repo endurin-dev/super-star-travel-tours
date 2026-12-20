@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { contactDetails } from "@/lib/contact";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import styles from "./about.module.css";
 
 const body = Plus_Jakarta_Sans({
@@ -97,6 +98,12 @@ const places = [
 ] as const;
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "About Our Sri Lanka Tour Team",
+  description:
+    "Meet the local team behind Superstar Travels Tours. Plan a Sri Lanka holiday with thoughtful itineraries, local guides, transport, and personal support.",
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const destinations = await prisma.destination.findMany({

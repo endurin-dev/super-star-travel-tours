@@ -4,14 +4,16 @@ import Link from "next/link";
 import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import { ArrowRight, Landmark } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import styles from "./attractions.module.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Sri Lanka Attractions | Superstar Travels Tours",
+export const metadata: Metadata = createPageMetadata({
+  title: "Sri Lanka Attractions & Places to See",
   description:
-    "Explore the landmarks, temples, gardens, and scenic places included in our Sri Lanka tour packages.",
-};
+    "Explore Sri Lanka landmarks, temples, gardens, and scenic places, then find a tour package that includes the attractions on your itinerary.",
+  path: "/attractions",
+});
 
 const display = Newsreader({
   subsets: ["latin"],

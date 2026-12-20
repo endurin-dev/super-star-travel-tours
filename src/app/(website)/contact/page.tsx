@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { contactDetails } from "@/lib/contact";
 import { prisma } from "@/lib/prisma";
+import { createPageMetadata } from "@/lib/seo";
 import ContactForm from "./ContactForm";
 import styles from "./Contact.module.css";
 
@@ -52,6 +53,12 @@ const steps = [
 ];
 
 export const dynamic = "force-dynamic";
+export const metadata = createPageMetadata({
+  title: "Contact Our Sri Lanka Travel Experts",
+  description:
+    "Get in touch with Superstar Travels Tours to plan a private Sri Lanka itinerary, ask about tour packages, or get help with an upcoming booking.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const primaryPhone = contactDetails.sriLankaPhones[0];
